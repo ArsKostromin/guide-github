@@ -6,7 +6,7 @@
 
 ## Куда класть код
 
-Рабочий каталог: `devbook/`, рядом с `.venv` из шага 00.
+Рабочий каталог: `devbook/` внутри клона этого репозитория, рядом с `.venv` из шага 00. Ветка шага: `step-01`, её создай от свежего `main` после merge шага 00.
 
 Итоговая структура — как в [`docs/ARCHITECTURE.md`](../ARCHITECTURE.md), пока без наполнения `models.py`.
 
@@ -61,7 +61,7 @@ python manage.py runserver
 
 На `http://127.0.0.1:8000/` должна открыться стартовая страница Django. После проверки останови сервер.
 
-Коммит: `step 01: project skeleton`.
+Коммит: `feat(config): каркас проекта и приложения accounts, spaces, pages`.
 
 ## Сначала прочитай / посмотри
 
@@ -95,7 +95,7 @@ ls config accounts spaces pages templates static/css
 
 ```text
 Шаг 01 готов.
-Коммит: step 01: project skeleton
+Коммит: feat(config): каркас проекта и приложения accounts, spaces, pages
 python manage.py check проходит.
 Стартовая страница Django открывается.
 ```

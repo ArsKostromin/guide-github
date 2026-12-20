@@ -96,7 +96,7 @@ python manage.py shell
 
 ```text
 Шаг 03 готов.
-Коммит: step 03: spaces models
+Коммит: feat(spaces): модели Space и SpaceMembership
 Миграции применились.
 В shell создал Space и SpaceMembership.
 ```

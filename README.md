@@ -2,18 +2,20 @@
 
 DevBook — внутренняя база знаний команды. По смыслу это документы из Kaiten или wiki у репозитория на GitHub: пространства, дерево страниц, markdown, участники и история правок.
 
-Этот репозиторий — **гайд**. Код проекта пишет исполнитель. Архитектуру, имена приложений, пути файлов и модели задаём мы. Ревьюер принимает каждый шаг отдельно.
+Этот репозиторий — **гайд и рабочая папка проекта**: [ArsKostromin/guide-github](https://github.com/ArsKostromin/guide-github). Код проекта пишет исполнитель в каталоге `devbook/`. Архитектуру, имена приложений, пути файлов и модели задаём мы.
 
-На GitHub пока ничего не выкладываем. Работаем локально.
+Исполнитель коммитит в свою ветку и открывает Pull Request. Ревьюер смотрит PR и только после принятия делает merge в `main`.
 
 ## Кто что делает
 
 | Роль | Задача |
 | --- | --- |
-| Исполнитель | Идёт по шагам строго по порядку, сдаёт шаг на ревью, правит замечания |
-| Ревьюер | Сверяет шаг с гайдом и чеклистом в [`docs/REVIEW.md`](docs/REVIEW.md) |
+| Исполнитель | Клонирует этот репозиторий, идёт по шагам, пушит коммиты в свою ветку, открывает PR |
+| Ревьюер | Смотрит PR, сверяет шаг с гайдом и чеклистом в [`docs/REVIEW.md`](docs/REVIEW.md), пропускает принятое в `main` |
 
 Правила работы: [`docs/HOW_WE_WORK.md`](docs/HOW_WE_WORK.md).  
+Git и ветки: [`docs/GIT.md`](docs/GIT.md).  
+Оформление коммитов: [`docs/COMMITS.md`](docs/COMMITS.md).  
 Каркас проекта: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).  
 Схема данных: [`docs/MODELS.md`](docs/MODELS.md).
 
@@ -49,7 +51,7 @@ DevBook — внутренняя база знаний команды. По см
 
 | Шаг | Файл | Результат |
 | --- | --- | --- |
-| 00 | [Окружение](docs/steps/00-setup.md) | Python, venv, Django 5.2 LTS, локальный git |
+| 00 | [Окружение](docs/steps/00-setup.md) | Клон репозитория, Python, venv, Django 5.2 LTS, ветка `step-00` |
 | 01 | [Каркас проекта](docs/steps/01-project.md) | `devbook/`, пакет `config`, пустые приложения |
 | 02 | [Пользователь](docs/steps/02-accounts.md) | Кастомная модель `User`, первая миграция |
 | 03 | [Модели пространств](docs/steps/03-spaces-models.md) | `Space`, `SpaceMembership` |
@@ -77,6 +79,6 @@ DevBook — внутренняя база знаний команды. По см
 
 ## С чего начать исполнителю
 
-1. Прочитай [`docs/HOW_WE_WORK.md`](docs/HOW_WE_WORK.md).
+1. Прочитай [`docs/HOW_WE_WORK.md`](docs/HOW_WE_WORK.md), [`docs/GIT.md`](docs/GIT.md) и [`docs/COMMITS.md`](docs/COMMITS.md).
 2. Прочитай [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) целиком.
 3. Открой [`docs/steps/00-setup.md`](docs/steps/00-setup.md) и сделай только его.

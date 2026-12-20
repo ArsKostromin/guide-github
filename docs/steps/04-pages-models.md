@@ -31,7 +31,7 @@ python manage.py makemigrations pages
 python manage.py migrate
 ```
 
-Коммит: `step 04: pages models`.
+Коммит: `feat(pages): модели Page, PageRevision и Comment`.
 
 ## Сначала прочитай / посмотри
 
@@ -86,7 +86,7 @@ python manage.py shell
 
 ```text
 Шаг 04 готов.
-Коммит: step 04: pages models
+Коммит: feat(pages): модели Page, PageRevision и Comment
 Миграции применились.
 Проверил дерево, ревизию, комментарий и clean() у Page.
 ```

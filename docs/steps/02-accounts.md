@@ -36,7 +36,7 @@ python manage.py migrate
 python manage.py createsuperuser
 ```
 
-Коммит: `step 02: custom user`.
+Коммит: `feat(accounts): кастомная модель User`.
 
 ## Сначала прочитай / посмотри
 
@@ -83,7 +83,7 @@ python manage.py runserver
 
 ```text
 Шаг 02 готов.
-Коммит: step 02: custom user
+Коммит: feat(accounts): кастомная модель User
 Миграции на чистой базе прошли.
 Суперпользователь входит в /admin/.
 ```
