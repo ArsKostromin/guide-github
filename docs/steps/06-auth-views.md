@@ -6,35 +6,53 @@
 
 ## Куда класть код
 
-- `accounts/forms.py`
-- `accounts/views.py`
-- `accounts/urls.py`
-- `config/urls.py`
-- `config/settings.py`
-- `templates/base.html`
-- `templates/accounts/login.html`
-- `templates/accounts/register.html`
-- `static/css/app.css`
+- `accounts/forms.py` — форма регистрации
+- `accounts/views.py` — функции `register`, `login_view`, `logout_view`
+- `accounts/urls.py` — адреса приложения accounts; этот файл нужно создать самому
+- `config/urls.py` — подключить `accounts.urls`
+- `config/settings.py` — `LOGIN_URL`, `LOGIN_REDIRECT_URL`, `LOGOUT_REDIRECT_URL`
+- `templates/base.html` — общий HTML-каркас всех страниц
+- `templates/accounts/login.html` — форма входа
+- `templates/accounts/register.html` — форма регистрации
+- `static/css/app.css` — минимальные стили шапки и форм
 
 ## Что должно получиться
 
-Настройки:
+Настройки в `config/settings.py`:
 
 ```python
+# Гостя без входа отправлять на страницу логина
 LOGIN_URL = "accounts:login"
+
+# После входа вести на список пространств
 LOGIN_REDIRECT_URL = "spaces:list"
+
+# После выхода вести на логин
 LOGOUT_REDIRECT_URL = "accounts:login"
 ```
 
 Пока списка пространств нет, временно можно редиректить на `/admin/`. Тогда в сдаче явно напиши, что редирект временный. На шаге 07 редирект обязан вести на `spaces:list`.
 
+Подключение адресов в `config/urls.py`:
+
+```python
+from django.contrib import admin
+from django.urls import include, path
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    # Все адреса из accounts/urls.py будут начинаться с /accounts/
+    path("accounts/", include("accounts.urls")),
+]
+```
+
 URL приложения `accounts`:
 
-| name | path | view |
-| --- | --- | --- |
-| `accounts:register` | `register/` | `register` |
-| `accounts:login` | `login/` | `login_view` |
-| `accounts:logout` | `logout/` | `logout_view` |
+| name | path | view | шаблон |
+| --- | --- | --- | --- |
+| `accounts:register` | `register/` | `register` | `templates/accounts/register.html` |
+| `accounts:login` | `login/` | `login_view` | `templates/accounts/login.html` |
+| `accounts:logout` | `logout/` | `logout_view` | отдельный шаблон не нужен, это POST |
 
 Формы:
 
@@ -72,6 +90,11 @@ URL приложения `accounts`:
 - Class-based views для пространств и страниц не начинаем: их ещё нет.
 
 ## Как проверить
+
+```bash
+# Запустить сайт и открыть страницы в браузере
+python manage.py runserver
+```
 
 1. Гость открывает `/accounts/register/`, создаёт пользователя, входит.
 2. Выход работает.

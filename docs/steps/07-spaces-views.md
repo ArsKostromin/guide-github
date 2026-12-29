@@ -6,15 +6,15 @@
 
 ## Куда класть код
 
-- `spaces/views.py`
-- `spaces/urls.py`
-- `spaces/forms.py`
-- `spaces/permissions.py`
-- `config/urls.py`
-- `templates/spaces/list.html`
-- `templates/spaces/detail.html`
-- `templates/spaces/form.html`
-- `templates/spaces/members.html`
+- `spaces/views.py` — функции списка, создания, страницы пространства и участников
+- `spaces/urls.py` — адреса пространств; файл создай сам
+- `spaces/forms.py` — форма пространства и форма добавления участника
+- `spaces/permissions.py` — проверки членства и роли; файл создай сам
+- `config/urls.py` — подключить `spaces.urls` на корень `/`
+- `templates/spaces/list.html` — список пространств
+- `templates/spaces/detail.html` — страница одного пространства
+- `templates/spaces/form.html` — создание пространства
+- `templates/spaces/members.html` — участники и форма добавления
 
 ## Что должно получиться
 
@@ -24,14 +24,21 @@
 - `require_membership(user, space)` — membership или исключение, которое view превратит в 404;
 - `require_role(user, space, roles)` — проверка роли.
 
+Подключение в `config/urls.py`:
+
+```python
+# Адреса пространств начинаются с корня сайта: /
+path("", include("spaces.urls")),
+```
+
 URL:
 
-| name | path | кто |
-| --- | --- | --- |
-| `spaces:list` | `/` | авторизованный |
-| `spaces:create` | `/spaces/new/` | авторизованный |
-| `spaces:detail` | `/s/<slug>/` | участник |
-| `spaces:members` | `/s/<slug>/members/` | владелец |
+| name | path | кто | шаблон |
+| --- | --- | --- | --- |
+| `spaces:list` | `/` | авторизованный | `templates/spaces/list.html` |
+| `spaces:create` | `/spaces/new/` | авторизованный | `templates/spaces/form.html` |
+| `spaces:detail` | `/s/<slug>/` | участник | `templates/spaces/detail.html` |
+| `spaces:members` | `/s/<slug>/members/` | владелец | `templates/spaces/members.html` |
 
 Правила:
 

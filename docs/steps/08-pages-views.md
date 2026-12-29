@@ -6,19 +6,29 @@
 
 ## Куда класть код
 
-- `pages/views.py`
-- `pages/urls.py`
-- `pages/forms.py`
-- `pages/markdown.py`
+- `pages/views.py` — создание, просмотр и правка страницы
+- `pages/urls.py` — адреса страниц; файл создай сам
+- `pages/forms.py` — форма страницы
+- `pages/markdown.py` — функция `render_markdown`; файл создай сам
 - `config/urls.py` или `spaces/urls.py` — подключение `pages.urls`
-- `templates/pages/detail.html`
-- `templates/pages/form.html`
-- `templates/includes/page_tree.html`
-- `templates/spaces/detail.html`
+- `templates/pages/detail.html` — просмотр страницы
+- `templates/pages/form.html` — создание и редактирование
+- `templates/includes/page_tree.html` — дерево страниц
+- `templates/spaces/detail.html` — сюда вставь дерево вместо заглушки шага 07
 
 ## Что должно получиться
 
 `pages/markdown.py`:
+
+```python
+def render_markdown(text: str) -> str:
+    # 1. markdown превращает текст страницы в HTML
+    # 2. bleach вырезает опасные теги
+    # 3. view отдаёт в шаблон уже очищенную строку
+    ...
+```
+
+Многоточие в файл не пиши: это место для твоего кода.
 
 - функция `render_markdown(text: str) -> str`;
 - markdown → HTML через пакет `markdown`;
@@ -27,11 +37,11 @@
 
 URL:
 
-| name | path | кто |
-| --- | --- | --- |
-| `pages:create` | `/s/<space_slug>/pages/new/` | `owner`, `editor` |
-| `pages:detail` | `/s/<space_slug>/p/<page_slug>/` | участник; черновик — `owner` и `editor` |
-| `pages:edit` | `/s/<space_slug>/p/<page_slug>/edit/` | `owner`, `editor` |
+| name | path | кто | шаблон |
+| --- | --- | --- | --- |
+| `pages:create` | `/s/<space_slug>/pages/new/` | `owner`, `editor` | `templates/pages/form.html` |
+| `pages:detail` | `/s/<space_slug>/p/<page_slug>/` | участник; черновик — `owner` и `editor` | `templates/pages/detail.html` |
+| `pages:edit` | `/s/<space_slug>/p/<page_slug>/edit/` | `owner`, `editor` | `templates/pages/form.html` |
 
 Форма страницы: `title`, `parent`, `content`, `status`.  
 `slug` строится из `title` так же, как slug пространства, уникальность внутри текущего `space`.

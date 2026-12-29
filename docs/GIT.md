@@ -18,9 +18,16 @@
 Нужен свой GitHub-аккаунт и SSH-ключ, добавленный в этот аккаунт.
 
 ```bash
+# Скачать репозиторий с GitHub. Появится папка guide-github/
 git clone git@github.com:ArsKostromin/guide-github.git
+
+# Зайти в корень репозитория: здесь лежат README.md, docs/ и позже devbook/
 cd guide-github
+
+# Переключиться на основную ветку, от которой начинаются все шаги
 git checkout main
+
+# Забрать свежие коммиты с GitHub, если ревьюер уже что-то принял
 git pull origin main
 ```
 
@@ -31,8 +38,14 @@ git pull origin main
 Перед шагом обнови `main` и создай ветку шага:
 
 ```bash
+# Вернуться на основную ветку
 git checkout main
+
+# Подтянуть принятые шаги
 git pull origin main
+
+# Создать свою ветку шага и сразу на неё перейти
+# Для шага 01 имя будет step-01, для шага 02 — step-02
 git checkout -b step-00
 ```
 
@@ -43,8 +56,13 @@ git checkout -b step-00
 После работы:
 
 ```bash
+# Положить изменённые файлы в коммит
 git add .
+
+# Проверить, что в коммит не попали .venv, db.sqlite3 и прочий мусор
 git status
+
+# Записать коммит. Текст внутри EOF — сообщение по COMMITS.md
 git commit -m "$(cat <<'EOF'
 chore(setup): окружение Django 5.2
 
@@ -53,6 +71,8 @@ chore(setup): окружение Django 5.2
 Шаг 00
 EOF
 )"
+
+# Отправить свою ветку на GitHub. В main этот push не идёт
 git push -u origin step-00
 ```
 
@@ -70,9 +90,15 @@ git push -u origin step-00
 Оставайся в той же ветке:
 
 ```bash
+# Открыть ветку того шага, который сейчас на ревью
 git checkout step-00
-# правки
+
+# Здесь правишь файлы по замечаниям ревьюера
+
+# Снова добавить изменения
 git add .
+
+# Новый коммит с типом fix, не новый feat
 git commit -m "$(cat <<'EOF'
 fix(setup): путь к .gitignore
 
@@ -82,6 +108,8 @@ fix(setup): путь к .gitignore
 Шаг 00
 EOF
 )"
+
+# Дослать правки в ту же ветку. Открытый PR обновится сам
 git push
 ```
 
@@ -90,8 +118,13 @@ git push
 ## После merge
 
 ```bash
+# Вернуться на main
 git checkout main
+
+# Забрать шаг, который ревьюер только что принял
 git pull origin main
+
+# Создать ветку следующего шага уже от свежего main
 git checkout -b step-01
 ```
 

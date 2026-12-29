@@ -6,7 +6,7 @@
 
 ## Куда класть код
 
-Только файл `pages/models.py`.
+Только файл `pages/models.py`. После миграции появится файл в `pages/migrations/`.
 
 ## Что должно получиться
 
@@ -27,7 +27,10 @@
 После моделей:
 
 ```bash
+# Создать миграцию по моделям pages
 python manage.py makemigrations pages
+
+# Создать таблицы Page, PageRevision и Comment
 python manage.py migrate
 ```
 
@@ -72,6 +75,7 @@ python manage.py migrate
 ```bash
 python manage.py check
 python manage.py migrate
+# Оболочка, чтобы руками создать объекты
 python manage.py shell
 ```
 

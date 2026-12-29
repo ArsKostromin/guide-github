@@ -6,9 +6,11 @@
 
 ## Куда класть код
 
-- `accounts/models.py`
-- `accounts/admin.py`
-- `config/settings.py`
+- `accounts/models.py` — модель `User`
+- `accounts/admin.py` — регистрация `User` в админке
+- `config/settings.py` — строка `AUTH_USER_MODEL`
+
+Другие файлы на этом шаге не трогай.
 
 ## Что должно получиться
 
@@ -21,6 +23,7 @@
 В `config/settings.py`:
 
 ```python
+# Django должен брать пользователя из accounts.User, не из стандартной модели
 AUTH_USER_MODEL = "accounts.User"
 ```
 
@@ -28,11 +31,16 @@ AUTH_USER_MODEL = "accounts.User"
 
 В `accounts/admin.py` зарегистрируй `User` через `django.contrib.auth.admin.UserAdmin`. Добавь `display_name` в форму пользователя: расширь `UserAdmin.fieldsets` и `add_fieldsets` либо используй `UserAdmin` с дополнительным полем. Минимально достаточно, чтобы `display_name` было видно в админке.
 
-Затем:
+Затем из каталога `devbook/`, с активным `.venv`:
 
 ```bash
+# Создать файл миграции по модели User в accounts/migrations/
 python manage.py makemigrations accounts
+
+# Применить миграции и создать таблицы в db.sqlite3
 python manage.py migrate
+
+# Создать первого администратора для входа в /admin/
 python manage.py createsuperuser
 ```
 
@@ -50,9 +58,12 @@ python manage.py createsuperuser
 Документация Django показывает короткий каркас:
 
 ```python
+# Берём готовую модель пользователя Django
 from django.contrib.auth.models import AbstractUser
 
+# Наследуемся от неё: username, password и служебные поля уже есть
 class User(AbstractUser):
+    # Сюда добавляем display_name по docs/MODELS.md
     pass
 ```
 
@@ -71,9 +82,16 @@ class User(AbstractUser):
 ## Как проверить
 
 ```bash
+# Настройки и модели без ошибок
 python manage.py check
+
+# Повторный migrate ничего не ломает
 python manage.py migrate
+
+# Администратор создаётся
 python manage.py createsuperuser
+
+# Запустить сайт
 python manage.py runserver
 ```
 
