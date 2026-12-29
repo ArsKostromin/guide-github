@@ -6,12 +6,14 @@
 
 ## Куда класть код
 
-- `pages/views.py`
-- `pages/urls.py`
-- `pages/forms.py`
-- `templates/pages/form.html`
-- `templates/pages/history.html`
-- `templates/pages/detail.html`
+- `pages/views.py` — после сохранения страницы создавать `PageRevision`; добавить view истории
+- `pages/urls.py` — адрес `pages:history`
+- `pages/forms.py` — необязательное поле `note`
+- `templates/pages/form.html` — показать поле заметки
+- `templates/pages/history.html` — список ревизий; файл создай сам
+- `templates/pages/detail.html` — ссылка «История»
+
+Модель `PageRevision` уже есть с шага 04, её не переписывай.
 
 ## Что должно получиться
 

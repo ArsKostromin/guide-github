@@ -6,24 +6,50 @@
 
 ## Куда класть код
 
-- `accounts/admin.py`
-- `spaces/admin.py`
-- `pages/admin.py`
+- `accounts/admin.py` — как показывать `User`
+- `spaces/admin.py` — как показывать `Space` и `SpaceMembership`
+- `pages/admin.py` — как показывать `Page`, `PageRevision` и `Comment`
+
+Модели в `models.py` на этом шаге не меняй.
 
 ## Что должно получиться
 
-| Модель | `list_display` |
-| --- | --- |
-| `User` | `username`, `display_name`, `is_staff` |
-| `Space` | `name`, `slug`, `owner`, `created_at` |
-| `SpaceMembership` | `space`, `user`, `role`, `created_at` |
-| `Page` | `title`, `space`, `parent`, `status`, `updated_at` |
-| `PageRevision` | `page`, `author`, `created_at` |
-| `Comment` | `page`, `author`, `created_at` |
+| Модель | `list_display` | Файл |
+| --- | --- | --- |
+| `User` | `username`, `display_name`, `is_staff` | `accounts/admin.py` |
+| `Space` | `name`, `slug`, `owner`, `created_at` | `spaces/admin.py` |
+| `SpaceMembership` | `space`, `user`, `role`, `created_at` | `spaces/admin.py` |
+| `Page` | `title`, `space`, `parent`, `status`, `updated_at` | `pages/admin.py` |
+| `PageRevision` | `page`, `author`, `created_at` | `pages/admin.py` |
+| `Comment` | `page`, `author`, `created_at` | `pages/admin.py` |
 
 Для `Space` добавь `prepopulated_fields = {"slug": ("name",)}`.  
 Для `Page` добавь `list_filter` по `space` и `status`.  
 Для `SpaceMembership` добавь `list_filter` по `role`.
+
+Пример каркаса для одного файла:
+
+```python
+# spaces/admin.py
+from django.contrib import admin
+from .models import Space, SpaceMembership
+
+@admin.register(Space)
+class SpaceAdmin(admin.ModelAdmin):
+    # Колонки в списке пространств
+    list_display = ("name", "slug", "owner", "created_at")
+    # slug сам заполняется из name, пока печатаешь название
+    prepopulated_fields = {"slug": ("name",)}
+```
+
+Остальные модели зарегистрируй так же, колонки бери из таблицы выше.
+
+Запуск для проверки:
+
+```bash
+# Учебный сервер. Потом открой http://127.0.0.1:8000/admin/
+python manage.py runserver
+```
 
 Коммит: `feat(admin): регистрация моделей в админке`.
 

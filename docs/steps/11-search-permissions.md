@@ -6,11 +6,11 @@
 
 ## Куда класть код
 
-- `pages/views.py`
-- `pages/urls.py`
-- `spaces/permissions.py`
-- `templates/pages/search.html`
-- `templates/base.html` или `templates/spaces/detail.html` — форма поиска
+- `pages/views.py` — view поиска
+- `pages/urls.py` — адрес `pages:search`
+- `spaces/permissions.py` — дописать проверки, если какой-то роли ещё можно лишнее
+- `templates/pages/search.html` — форма и результаты поиска; файл создай сам
+- `templates/base.html` или `templates/spaces/detail.html` — поле поиска
 - все view пространств и страниц, где проверка роли ещё дырявая
 
 ## Что должно получиться

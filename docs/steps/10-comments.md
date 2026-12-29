@@ -6,11 +6,13 @@
 
 ## Куда класть код
 
-- `pages/forms.py`
-- `pages/views.py`
-- `templates/pages/detail.html`
+- `pages/forms.py` — форма комментария с одним полем `body`
+- `pages/views.py` — принять POST и сохранить `Comment`
+- `templates/pages/detail.html` — форма и список комментариев под текстом страницы
 
-Отдельный URL для комментария не обязателен. Комментарий можно принимать POST-запросом на `pages:detail`. Если делаешь отдельный URL, имя: `pages:comment_create`, путь: `/s/<space_slug>/p/<page_slug>/comments/`.
+Модель `Comment` уже есть с шага 04.
+
+Отдельный URL для комментария не обязателен. Комментарий можно принимать POST-запросом на `pages:detail`. Если делаешь отдельный URL, имя: `pages:comment_create`, путь: `/s/<space_slug>/p/<page_slug>/comments/`, код всё равно в `pages/views.py` и `pages/urls.py`.
 
 ## Что должно получиться
 

@@ -20,6 +20,7 @@
 В `config/settings.py` обязательно:
 
 ```python
+# Без этой строки Django создаст стандартного User, и потом модели придётся ломать
 AUTH_USER_MODEL = "accounts.User"
 ```
 
@@ -52,11 +53,14 @@ AUTH_USER_MODEL = "accounts.User"
 | `role` | `CharField` | `max_length=16`, choices ниже, `default="viewer"` |
 | `created_at` | `DateTimeField` | `auto_now_add=True` |
 
-Роли:
+Роли. Эти константы живут в `spaces/models.py` рядом с `SpaceMembership`:
 
 ```python
+# Владелец пространства: участники, настройки, все страницы
 ROLE_OWNER = "owner"
+# Редактор: создаёт и правит страницы
 ROLE_EDITOR = "editor"
+# Читатель: видит только опубликованные страницы
 ROLE_VIEWER = "viewer"
 ```
 
@@ -80,10 +84,12 @@ ROLE_VIEWER = "viewer"
 | `created_at` | `DateTimeField` | `auto_now_add=True` |
 | `updated_at` | `DateTimeField` | `auto_now=True` |
 
-Статусы:
+Статусы. Эти константы живут в `pages/models.py` рядом с `Page`:
 
 ```python
+# Черновик: видят owner и editor
 STATUS_DRAFT = "draft"
+# Опубликовано: видят все участники пространства
 STATUS_PUBLISHED = "published"
 ```
 
@@ -134,14 +140,14 @@ Slug страницы уникален внутри пространства. В
 ## Связи коротко
 
 ```text
-User 1──* Space                 owner
-User *──* Space                 через SpaceMembership
-Space 1──* Page
-Page 1──* Page                  parent → children
-Page 1──* PageRevision
-Page 1──* Comment
-User 1──* Page                  author
-User 1──* Comment               author
+User 1──* Space                 # один пользователь может владеть несколькими пространствами
+User *──* Space                 # членство: пользователь входит в пространство через SpaceMembership
+Space 1──* Page                 # в пространстве много страниц
+Page 1──* Page                  # parent → children: дерево страниц
+Page 1──* PageRevision          # у страницы много снимков истории
+Page 1──* Comment               # у страницы много комментариев
+User 1──* Page                  # автор страницы
+User 1──* Comment               # автор комментария
 ```
 
 ## Миграции

@@ -8,7 +8,7 @@
 
 ## Куда класть код
 
-Только файл `spaces/models.py`.
+Только файл `spaces/models.py`. После `makemigrations` появится ещё файл в `spaces/migrations/` — его тоже коммить.
 
 Другие приложения на этом шаге не трогай. Представления и шаблоны ещё не нужны.
 
@@ -27,10 +27,13 @@
 - уникальность пары `(space, user)`;
 - `__str__` у обеих моделей.
 
-После моделей выполни:
+После моделей выполни из `devbook/`:
 
 ```bash
+# Создать миграцию по новым моделям spaces
 python manage.py makemigrations spaces
+
+# Создать таблицы Space и SpaceMembership в базе
 python manage.py migrate
 ```
 
@@ -82,9 +85,16 @@ python manage.py migrate
 ## Как проверить
 
 ```bash
+# Модели и настройки без ошибок
 python manage.py check
+
+# Если модель поменял ещё раз — новая миграция
 python manage.py makemigrations spaces
+
+# Таблицы на месте
 python manage.py migrate
+
+# Открыть интерактивную оболочку Django
 python manage.py shell
 ```
 
